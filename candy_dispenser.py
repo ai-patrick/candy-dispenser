@@ -53,7 +53,7 @@ except ImportError:
 
 # Window
 WINDOW_WIDTH, WINDOW_HEIGHT = 1200, 800
-MIN_W, MIN_H = 1000, 700
+MIN_WIDTH, MIN_HEIGHT = 1000, 700
 WINDOW_TITLE = "Candy Dispenser - Array-Based Stack Implementation"
 
 # Colors
@@ -94,9 +94,9 @@ ANIM_STEPS = 20
 
 # UI Layout
 UI_INFO_WIDTH = 280
-UI_PAD, UI_BTN_SP = 12, 8
-UI_SEC_SP, UI_HDR_FS = 12, 16
-UI_C_FS, UI_B_FS, UI_L_FS = 11, 10, 10
+UI_PADDING, UI_BUTTON_SPACING = 12, 8
+UI_SECTION_SPACING, UI_HEADER_FONT_SIZE = 12, 16
+UI_CONTENT_FONT_SIZE, UI_BUTTON_FONT_SIZE, UI_LOG_FONT_SIZE = 11, 10, 10
 UI_LOG_MAX = 100
 
 # Array visualization
@@ -681,7 +681,7 @@ class CandyDispenserUI:
         self.root = root
         root.title(WINDOW_TITLE)
         root.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
-        root.minsize(MIN_W, MIN_H)
+        root.minsize(MIN_WIDTH, MIN_HEIGHT)
         root.configure(bg=COLORS["background"])
         
         # Core logic
@@ -709,7 +709,7 @@ class CandyDispenserUI:
     
     def _build_ui(self) -> None:
         main_container = tk.Frame(self.root, bg=COLORS["background"])
-        main_container.pack(fill=tk.BOTH, expand=True, padx=UI_PAD, pady=UI_PAD)
+        main_container.pack(fill=tk.BOTH, expand=True, padx=UI_PADDING, pady=UI_PADDING)
         main_container.columnconfigure(0, weight=4)
         main_container.columnconfigure(1, weight=0)
         main_container.columnconfigure(2, weight=3)
@@ -717,14 +717,14 @@ class CandyDispenserUI:
         
         # Header (centered)
         header = tk.Frame(main_container, bg=COLORS["background"])
-        header.grid(row=0, column=0, columnspan=3, sticky="ew", pady=(0, UI_SEC_SP))
+        header.grid(row=0, column=0, columnspan=3, sticky="ew", pady=(0, UI_SECTION_SPACING))
         header.columnconfigure(0, weight=1)
-        tk.Label(header, text="Candy Dispenser", font=(FONT, UI_HDR_FS, "bold"),
+        tk.Label(header, text="Candy Dispenser", font=(FONT, UI_HEADER_FONT_SIZE, "bold"),
                  fg=COLORS["text"], bg=COLORS["background"]).grid(row=0, column=0, pady=5)
         
         # Left: Dispenser visualization
         viz_frame = tk.Frame(main_container, bg=COLORS["background"])
-        viz_frame.grid(row=1, column=0, sticky="nsew", padx=(0, UI_PAD))
+        viz_frame.grid(row=1, column=0, sticky="nsew", padx=(0, UI_PADDING))
         viz_frame.rowconfigure(0, weight=1)
         viz_frame.columnconfigure(0, weight=1)
         self.dispenser_canvas = tk.Canvas(viz_frame, bg=COLORS["background"],
@@ -734,16 +734,16 @@ class CandyDispenserUI:
         
         # Middle: Operations panel
         ops_frame = tk.Frame(main_container, bg=COLORS["background"])
-        ops_frame.grid(row=1, column=1, sticky="ns", padx=(0, UI_PAD))
+        ops_frame.grid(row=1, column=1, sticky="ns", padx=(0, UI_PADDING))
         ops_frame.columnconfigure(0, weight=1)
-        tk.Label(ops_frame, text="Operations", font=(FONT, UI_C_FS, "bold"),
+        tk.Label(ops_frame, text="Operations", font=(FONT, UI_CONTENT_FONT_SIZE, "bold"),
                  fg=COLORS["text"], bg=COLORS["background"], anchor="w").grid(row=0, column=0, pady=(0, 8), padx=8, sticky="ew")
         
         btn_frame = tk.Frame(ops_frame, bg=COLORS["background"])
         btn_frame.grid(row=1, column=0, sticky="n", padx=8)
         btn_frame.columnconfigure(0, weight=1)
         
-        btn_style = {"font": (FONT, UI_B_FS, "bold"), "width": 14, "height": 2,
+        btn_style = {"font": (FONT, UI_BUTTON_FONT_SIZE, "bold"), "width": 14, "height": 2,
                      "bd": 1, "relief": tk.RAISED, "cursor": "hand2"}
         
         self.btns = {
@@ -764,7 +764,7 @@ class CandyDispenserUI:
                                   command=self._empty, **btn_style),
         }
         for i, (name, btn) in enumerate(self.btns.items()):
-            btn.grid(row=i, column=0, pady=UI_BTN_SP, sticky="ew")
+            btn.grid(row=i, column=0, pady=UI_BUTTON_SPACING, sticky="ew")
         
         # Right: Info panel
         info_frame = tk.Frame(main_container, bg=COLORS["background"], width=UI_INFO_WIDTH)
@@ -774,41 +774,41 @@ class CandyDispenserUI:
         info_frame.rowconfigure(2, weight=1)
         
         # Stack Info section
-        si_frame = tk.LabelFrame(info_frame, text="Stack Info", font=(FONT, UI_C_FS, "bold"),
+        si_frame = tk.LabelFrame(info_frame, text="Stack Info", font=(FONT, UI_CONTENT_FONT_SIZE, "bold"),
                                  fg=COLORS["text"], bg=COLORS["background"], bd=1, relief=tk.GROOVE)
-        si_frame.grid(row=0, column=0, sticky="ew", pady=(0, UI_SEC_SP), padx=4)
+        si_frame.grid(row=0, column=0, sticky="ew", pady=(0, UI_SECTION_SPACING), padx=4)
         si_frame.columnconfigure(1, weight=1)
         self.info_labels = {}
         for i, (label, key) in enumerate([("Size", "size"), ("Capacity", "cap"), ("Available", "avail"),
                                            ("Top Index", "top"), ("Is Empty", "empty"), ("Is Full", "full")]):
-            tk.Label(si_frame, text=f"{label}:", font=(FONT, UI_C_FS), fg=COLORS["text"],
+            tk.Label(si_frame, text=f"{label}:", font=(FONT, UI_CONTENT_FONT_SIZE), fg=COLORS["text"],
                      bg=COLORS["background"], anchor="w").grid(row=i, column=0, sticky="w", padx=8, pady=2)
-            self.info_labels[key] = tk.Label(si_frame, text="—", font=(FONT, UI_C_FS, "bold"),
+            self.info_labels[key] = tk.Label(si_frame, text="—", font=(FONT, UI_CONTENT_FONT_SIZE, "bold"),
                                               fg=COLORS["text"], bg=COLORS["background"], anchor="w")
             self.info_labels[key].grid(row=i, column=1, sticky="w", padx=8, pady=2)
         
         # Top Candy section
-        tc_frame = tk.LabelFrame(info_frame, text="Top Candy", font=(FONT, UI_C_FS, "bold"),
+        tc_frame = tk.LabelFrame(info_frame, text="Top Candy", font=(FONT, UI_CONTENT_FONT_SIZE, "bold"),
                                  fg=COLORS["text"], bg=COLORS["background"], bd=1, relief=tk.GROOVE)
-        tc_frame.grid(row=1, column=0, sticky="ew", pady=(0, UI_SEC_SP), padx=4)
+        tc_frame.grid(row=1, column=0, sticky="ew", pady=(0, UI_SECTION_SPACING), padx=4)
         tc_frame.columnconfigure(1, weight=1)
         self.top_labels = {}
         for i, (label, key) in enumerate([("Color", "color"), ("Shape", "shape"),
                                            ("Index", "idx"), ("Position", "pos")]):
-            tk.Label(tc_frame, text=f"{label}:", font=(FONT, UI_C_FS), fg=COLORS["text"],
+            tk.Label(tc_frame, text=f"{label}:", font=(FONT, UI_CONTENT_FONT_SIZE), fg=COLORS["text"],
                      bg=COLORS["background"], anchor="w").grid(row=i, column=0, sticky="w", padx=8, pady=2)
-            self.top_labels[key] = tk.Label(tc_frame, text="—", font=(FONT, UI_C_FS, "bold"),
+            self.top_labels[key] = tk.Label(tc_frame, text="—", font=(FONT, UI_CONTENT_FONT_SIZE, "bold"),
                                              fg=COLORS["text"], bg=COLORS["background"], anchor="w")
             self.top_labels[key].grid(row=i, column=1, sticky="w", padx=8, pady=2)
         
         # Operation Log section
-        log_frame = tk.LabelFrame(info_frame, text="Operation Log", font=(FONT, UI_C_FS, "bold"),
+        log_frame = tk.LabelFrame(info_frame, text="Operation Log", font=(FONT, UI_CONTENT_FONT_SIZE, "bold"),
                                   fg=COLORS["text"], bg=COLORS["background"], bd=1, relief=tk.GROOVE)
         log_frame.grid(row=2, column=0, sticky="nsew", padx=4)
         log_frame.columnconfigure(0, weight=1)
         log_frame.rowconfigure(0, weight=1)
         self.log_text = tk.Text(log_frame, bg=COLORS["log_bg"], fg=COLORS["text"],
-                                font=(FONT, UI_L_FS), wrap=tk.WORD, state=tk.DISABLED,
+                                font=(FONT, UI_LOG_FONT_SIZE), wrap=tk.WORD, state=tk.DISABLED,
                                 highlightthickness=1, highlightbackground=COLORS["border"],
                                 padx=6, pady=6, height=5)
         self.log_text.grid(row=0, column=0, sticky="nsew", padx=4, pady=4)
@@ -821,9 +821,9 @@ class CandyDispenserUI:
         
         # Bottom: Array Visualization
         arr_frame = tk.LabelFrame(main_container, text="Array Visualization",
-                                  font=(FONT, UI_C_FS, "bold"), fg=COLORS["text"],
+                                  font=(FONT, UI_CONTENT_FONT_SIZE, "bold"), fg=COLORS["text"],
                                   bg=COLORS["background"], bd=1, relief=tk.GROOVE)
-        arr_frame.grid(row=2, column=0, columnspan=3, sticky="ew", pady=(UI_SEC_SP, 0))
+        arr_frame.grid(row=2, column=0, columnspan=3, sticky="ew", pady=(UI_SECTION_SPACING, 0))
         arr_frame.columnconfigure(0, weight=1)
         self.array_canvas = tk.Canvas(arr_frame, height=120, bg=COLORS["log_bg"],
                                       highlightthickness=1, highlightbackground=COLORS["border"])
